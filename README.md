@@ -5,7 +5,9 @@ Kaining Ying, Henghui Ding<sup>✉</sup><br>
 
 > **TL;DR:** One model that scores every candidate mask, box, or track in a single forward pass to select one, several, or no objects, across image referring, reasoning segmentation, video track selection, and object association.
 
-[Project Page](https://fudancvl.github.io/robotics/objev/) · [Paper](Objev.pdf) · [Hugging Face](https://huggingface.co/FudanCVL/Objev)
+[![Project Page](https://img.shields.io/badge/Project-Page-514579?logo=googlechrome&logoColor=white)](https://fudancvl.github.io/robotics/objev/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](Objev.pdf)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffd21e)](https://huggingface.co/FudanCVL/Objev)
 
 ![Objev](assets/teaser.png)
 
