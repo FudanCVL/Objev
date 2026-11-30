@@ -1,9 +1,9 @@
 # Objev: A Unified Object-Centric Decision Model
 
 Kaining Ying, Henghui Ding<sup>✉</sup><br>
-Fudan University
+*Fudan University*
 
-**TL;DR:** One model that scores every candidate mask, box, or track in a single forward pass to select one, several, or no objects, across image referring, reasoning segmentation, video track selection, and object association.
+> **TL;DR:** One model that scores every candidate mask, box, or track in a single forward pass to select one, several, or no objects, across image referring, reasoning segmentation, video track selection, and object association.
 
 [Project Page](https://fudancvl.github.io/robotics/objev/) · [Paper](Objev.pdf) · [Hugging Face](https://huggingface.co/FudanCVL/Objev)
 
