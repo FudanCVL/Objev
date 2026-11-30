@@ -15,9 +15,9 @@ Kaining Ying, Henghui Ding<sup>✉</sup><br>
 ## Release
 
 - [x] Paper ([Objev.pdf](Objev.pdf))
-- [x] Model weights for Objev-0.8B, Objev-4B and Objev-9B on [Hugging Face](https://huggingface.co/FudanCVL/Objev), under CC BY-NC 4.0
+- [x] Model weights for Objev-0.8B, Objev-4B and Objev-9B on [Hugging Face](https://huggingface.co/FudanCVL/Objev), under CC BY-NC-SA 4.0
 - [x] Inference, evaluation and training code (Apache-2.0)
-- [x] [Objev-Bench](https://huggingface.co/datasets/FudanCVL/Objev-Bench) (dev, test and the caption and association test sets), under CC BY-NC 4.0
+- [x] [Objev-Bench](https://huggingface.co/datasets/FudanCVL/Objev-Bench) (dev, test and the caption and association test sets), under CC BY-NC-SA 4.0
 
 ## Installation
 
@@ -94,7 +94,7 @@ Checkpoints written by `scripts/train.py` load with `Objev.from_pretrained(<dire
 
 ## License
 
-The code is released under the [Apache-2.0 License](LICENSE). The model weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and are subject to the licenses of Qwen3.5 and of the training datasets. The Objev-Bench annotations are released under CC BY-NC 4.0; its images and videos remain under the licenses of their source datasets.
+The code is released under the [Apache-2.0 License](LICENSE). The model weights and Objev-Bench are licensed under a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) License and are released for non-commercial research purpose only. Users must also comply with the licenses of the Qwen3.5 base models and of the original datasets that the weights are trained on and that Objev-Bench incorporates.
 
 ## Citation
 
