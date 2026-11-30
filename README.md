@@ -13,7 +13,7 @@ We also introduce **Objev-Bench**, groups of related image and video questions w
 ## Release
 
 - [x] Paper ([Objev.pdf](Objev.pdf))
-- [ ] Model weights for Objev-0.8B, Objev-4B and Objev-9B on [Hugging Face](https://huggingface.co/FudanCVL/Objev)
+- [x] Model weights for Objev-0.8B, Objev-4B and Objev-9B on [Hugging Face](https://huggingface.co/FudanCVL/Objev), under CC BY-NC 4.0
 - [ ] Inference and evaluation code
 - [ ] Training code
 - [ ] Objev-Bench
