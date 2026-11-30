@@ -50,10 +50,10 @@ def summarize(args, groups):
     for row in rows:
         by_group[row["group_id"]].append(row)
     scores = {}
-    for modality in sorted({r["modality"] for r in rows}):
-        selected = [r for r in rows if r["modality"] == modality]
-        parts = [rs for rs in by_group.values() if rs[0]["modality"] == modality]
-        scores[modality] = dict(
+    for subset in ["all", *sorted({r["modality"] for r in rows})]:
+        selected = [r for r in rows if subset in ("all", r["modality"])]
+        parts = [rs for rs in by_group.values() if subset in ("all", rs[0]["modality"])]
+        scores[subset] = dict(
             groups=len(parts), questions=len(selected),
             exact_set_acc=100 * np.mean([r["exact"] for r in selected]),
             group_all_correct=100 * np.mean([all(r["exact"] for r in rs) for rs in parts]),

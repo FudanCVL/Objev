@@ -6,6 +6,7 @@ Kaining Ying, Henghui Ding<sup>✉</sup><br>
 [![Project Page](https://img.shields.io/badge/Project-Page-514579?logo=googlechrome&logoColor=white)](https://fudancvl.github.io/robotics/objev/)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](Objev.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffd21e)](https://huggingface.co/FudanCVL/Objev)
+[![Objev-Bench](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Objev--Bench-ffd21e)](https://huggingface.co/datasets/FudanCVL/Objev-Bench)
 
 ![Objev](assets/teaser.png)
 
@@ -16,7 +17,7 @@ Kaining Ying, Henghui Ding<sup>✉</sup><br>
 - [x] Paper ([Objev.pdf](Objev.pdf))
 - [x] Model weights for Objev-0.8B, Objev-4B and Objev-9B on [Hugging Face](https://huggingface.co/FudanCVL/Objev), under CC BY-NC 4.0
 - [x] Inference, evaluation and training code (Apache-2.0)
-- [ ] Objev-Bench
+- [x] [Objev-Bench](https://huggingface.co/datasets/FudanCVL/Objev-Bench) (dev, test and the caption and association test sets), under CC BY-NC 4.0
 
 ## Installation
 
@@ -66,12 +67,15 @@ An object may also name its frame explicitly, `{"box": [x, y, w, h], "frame": i}
 
 ## Evaluation
 
-Questions are stored as groups in JSON lines ([docs/DATA.md](docs/DATA.md)). Evaluate a released model on 8 GPUs and summarize exact-set accuracy:
+Questions are stored as groups in JSON lines ([docs/DATA.md](docs/DATA.md)). Download [Objev-Bench](https://huggingface.co/datasets/FudanCVL/Objev-Bench) and lay out the source images and videos as its dataset card describes, then evaluate a released model on 8 GPUs and summarize exact-set and group accuracy:
 
 ```bash
-torchrun --nproc-per-node 8 scripts/evaluate.py run --model Objev-4B --groups groups.jsonl --root <media root> --out out/
-python scripts/evaluate.py summarize --groups groups.jsonl --out out/
+huggingface-cli download FudanCVL/Objev-Bench --repo-type dataset --local-dir objev-bench
+torchrun --nproc-per-node 8 scripts/evaluate.py run --model Objev-4B --groups objev-bench/test.jsonl --root <media root> --out out/test
+python scripts/evaluate.py summarize --groups objev-bench/test.jsonl --out out/test
 ```
+
+Objev-4B reaches 64.6 exact-set and 40.1 group accuracy on the test split.
 
 ## Training
 
@@ -90,7 +94,7 @@ Checkpoints written by `scripts/train.py` load with `Objev.from_pretrained(<dire
 
 ## License
 
-The code is released under the [Apache-2.0 License](LICENSE). The model weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and are subject to the licenses of Qwen3.5 and of the training datasets.
+The code is released under the [Apache-2.0 License](LICENSE). The model weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and are subject to the licenses of Qwen3.5 and of the training datasets. The Objev-Bench annotations are released under CC BY-NC 4.0; its images and videos remain under the licenses of their source datasets.
 
 ## Citation
 
