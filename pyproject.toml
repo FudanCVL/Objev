@@ -1,0 +1,20 @@
+[project]
+name = "objev"
+version = "0.1.0"
+description = "Objev: A Unified Object-Centric Decision Model"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.8",
+    "transformers==5.17.0",
+    "peft==0.21.0",
+    "huggingface_hub",
+    "safetensors",
+    "pillow",
+    "numpy",
+    "opencv-python-headless",
+]
+
+[tool.setuptools]
+packages = ["objev"]
